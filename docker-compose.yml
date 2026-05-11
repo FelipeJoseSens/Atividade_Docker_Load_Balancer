@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+
+  worker1:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: worker1
+    environment:
+      - WORKER_ID=worker1
+    restart: always
+
+  worker2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: worker2
+    environment:
+      - WORKER_ID=worker2
+    restart: always
+
+  loadbalancer:
+    build:
+      context: .
+      dockerfile: Dockerfile.lb
+    container_name: loadbalancer
+    ports:
+      - "8080:80"
+    depends_on:
+      - worker1
+      - worker2
+    restart: always
